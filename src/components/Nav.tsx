@@ -9,9 +9,9 @@ export default function Nav() {
           {profile.name}
         </a>
         <nav className="nav-links" aria-label="Sections">
+          <a href="/#projects">Projects</a>
           <a href="/#dashboard">Dashboard</a>
           <a href="/#credentials">Experience</a>
-          <a href="/#toolkit">Toolkit</a>
           <a href="/#contact">Contact</a>
         </nav>
         <ThemeToggle />

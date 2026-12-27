@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./demos.css";
 import JsonLd from "@/components/JsonLd";
 import { profile } from "@/data/portfolio";
 import { siteJsonLd, seoDescription as description, seoTitle as title } from "@/data/seo";

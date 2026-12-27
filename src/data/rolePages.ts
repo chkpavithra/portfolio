@@ -1,3 +1,5 @@
+import type { DemoId } from "./demos";
+
 // One page per role Pavithra is hired for. Every claim here must be backed by portfolio.ts.
 // Keep this to roles with their own real evidence: near-identical keyword pages get a site demoted in search.
 
@@ -15,6 +17,7 @@ export interface RolePage {
   tools: string[];
   /** Matched against the start of `Credential.name`. */
   credentials: string[];
+  demos: DemoId[];
 }
 
 export const rolePages: RolePage[] = [
@@ -45,6 +48,7 @@ export const rolePages: RolePage[] = [
     ],
     tools: ["SharePoint Online", "SharePoint Framework (SPFx)", "React", "TypeScript", "REST API", "Microsoft Graph API", "PowerShell", "Quest", "Seascape", "ShareGate", "Nintex"],
     credentials: ["Microsoft Certified: Power Platform Developer", "Microsoft Azure Fundamentals", "SharePoint Workflow Automation"],
+    demos: ["portal", "migration"],
   },
   {
     slug: "power-platform-developer",
@@ -78,6 +82,7 @@ export const rolePages: RolePage[] = [
     ],
     tools: ["Power Apps", "Power Automate", "Dataverse", "Power BI", "Azure Logic Apps", "SharePoint Online", "Microsoft 365", "Microsoft Graph API"],
     credentials: ["Microsoft Certified: Power Platform Developer", "Microsoft Certified: Power Platform Fundamentals", "Power BI Essential Training"],
+    demos: ["leave-app", "approval", "cases", "report"],
   },
   {
     slug: "copilot-studio-developer",
@@ -101,5 +106,6 @@ export const rolePages: RolePage[] = [
     ],
     tools: ["Microsoft Copilot Studio", "Microsoft 365 Copilot", "GitHub Copilot", "Anthropic Claude", "Prompt Engineering", "Power Automate", "Dataverse", "SharePoint Online"],
     credentials: ["Claude Certified", "Microsoft Certified: Azure AI Apps"],
+    demos: ["agent"],
   },
 ];

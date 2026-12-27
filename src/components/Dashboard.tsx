@@ -191,7 +191,7 @@ export default function Dashboard() {
   ];
 
   return (
-    <section className="section" id="dashboard">
+    <section className="section section-alt" id="dashboard">
       <div className="section-inner">
         <p className="section-eyebrow">Dashboard</p>
         <h2 className="section-title">My work, at a glance</h2>

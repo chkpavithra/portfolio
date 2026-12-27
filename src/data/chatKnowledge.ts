@@ -240,7 +240,7 @@ export const KNOWLEDGE: KnowledgeChunk[] = [
     topic: "Solutions & projects",
     keywords: ["projects", "solutions", "portfolio", "examples", "built", "build"],
     answer:
-      "Examples of the kinds of solutions she builds — also showcased in the Toolkit section of this page:\n• SharePoint Online portals with SPFx web parts, dashboards, and REST API integrations\n• Power Automate approval and business workflows connecting Power Apps, SharePoint, and Microsoft 365\n• Dataverse data models powering Canvas and Model-Driven Apps\nHer client work itself is covered in the Experience section of this page.",
+      "The Projects section of this page plays animated samples of the kinds of solutions she builds, with made-up data:\n• An employee intranet and a move to SharePoint Online\n• A leave request app in Power Apps and a purchase approval flow in Power Automate\n• Case management on Dataverse, a Power BI dashboard, and a Copilot Studio HR agent\nBelow them, a flow builder runs any mix of trigger, step and result.\nHer client work itself is covered in the Experience section of this page.",
   },
   {
     id: "ai-skills",

@@ -183,7 +183,7 @@ export default function Credentials() {
   };
 
   return (
-    <section className="section section-alt" id="credentials">
+    <section className="section" id="credentials">
       <div className="section-inner">
         <p className="section-eyebrow">Everything in one place</p>
         <h2 className="section-title">Experience, certifications &amp; skills</h2>

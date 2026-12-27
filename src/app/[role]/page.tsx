@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Contact";
+import DemoShowcase from "@/components/DemoShowcase";
 import JsonLd from "@/components/JsonLd";
 import Nav from "@/components/Nav";
 import { credentials, profile } from "@/data/portfolio";
@@ -117,6 +118,9 @@ export default async function RolePageView({ params }: Props) {
 
         <section className="section">
           <div className="section-inner">
+            <h2 className="section-title">{role.demos.length > 1 ? "Sample projects" : "Sample project"}</h2>
+            <p className="section-sub">Client work is confidential, so names and numbers here are made up.</p>
+            <DemoShowcase ids={role.demos} />
             <h2>More of my work</h2>
             <ul className="role-links">
               {rolePages

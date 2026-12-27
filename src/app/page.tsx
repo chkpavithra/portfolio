@@ -2,7 +2,8 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Dashboard from "@/components/Dashboard";
 import Credentials from "@/components/Credentials";
-import Toolkit from "@/components/Toolkit";
+import { Flows, Projects } from "@/components/Projects";
+import Reveal from "@/components/Reveal";
 import Contact, { Footer } from "@/components/Contact";
 import { CopilotField } from "@/components/CopilotRibbon";
 import ChatBot from "@/components/ChatBot";
@@ -17,13 +18,15 @@ export default function Home() {
       <Nav />
       <main className="page">
         <Hero />
+        <Projects />
+        <Flows />
         <Dashboard />
         <Credentials />
-        <Toolkit />
         <Contact />
       </main>
       <Footer />
       <ChatBot />
+      <Reveal />
     </>
   );
 }
