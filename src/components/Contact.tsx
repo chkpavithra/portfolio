@@ -21,6 +21,9 @@ export default function Contact() {
           <a className="btn btn-outline btn-lg" href={`mailto:${profile.email}`}>
             {profile.email}
           </a>
+          <a className="btn btn-outline btn-lg" href={profile.resumePath} download>
+            Download résumé
+          </a>
         </div>
       </div>
     </section>

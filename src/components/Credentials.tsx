@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   certifications,
+  courses,
   education,
   experience,
   languages,
   skillGroups,
   topSkills,
+  type Credential,
 } from "@/data/portfolio";
 
 const TABS = ["Experience", "Certifications", "Education", "Skills & Languages"] as const;
@@ -23,7 +25,6 @@ function ExperienceTab() {
             <p className="company-meta">
               {company.employmentType}
               {company.location ? ` · ${company.location}` : ""}
-              {company.note ? ` · ${company.note}` : ""}
             </p>
           </header>
           {company.roles.map((role) => (
@@ -31,7 +32,8 @@ function ExperienceTab() {
               <div className="role-head">
                 <h4>{role.title}</h4>
                 <span className="role-dates">
-                  {role.startLabel} – {role.endLabel} · {role.durationLabel}
+                  {role.startLabel} – {role.endLabel}
+                  {role.durationLabel ? ` · ${role.durationLabel}` : ""}
                 </span>
               </div>
               <ul className="contrib-list">
@@ -54,28 +56,51 @@ function ExperienceTab() {
 }
 
 const ISSUER_BAR: Record<string, string> = {
+  Anthropic: "#D97757",
+  TestGorilla: "#8A8886",
   Microsoft: "#0067B8",
   LinkedIn: "#0A66C2",
   AWS: "#FF9900",
 };
 
-function CertificationsTab() {
+function CertGrid({ items }: { items: Credential[] }) {
   return (
     <div className="cert-grid">
-      {certifications.map((cert) => (
+      {items.map((cert) => (
         <article className="cert-card" key={cert.name}>
           <span className="cert-bar" style={{ background: ISSUER_BAR[cert.issuerGroup] }} />
           <h4>{cert.name}</h4>
           <p className="cert-issuer">{cert.issuer}</p>
           <p className="cert-dates">
             {cert.issuedLabel}
-            {cert.expiresLabel ? ` · ${cert.expiresLabel}` : ""}
+            {cert.expiresLabel && !cert.expired ? ` · ${cert.expiresLabel}` : ""}
           </p>
           {cert.credentialId ? <p className="cert-cred">Credential ID: {cert.credentialId}</p> : null}
-          {cert.expired ? <span className="badge-expired">Expired Aug 2026</span> : null}
+          {cert.expired ? <span className="badge-expired">{cert.expiresLabel}</span> : null}
+          {cert.verifyUrl ? (
+            <a
+              className="cert-verify"
+              href={cert.verifyUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Verify ${cert.name}`}
+            >
+              Verify credential ↗
+            </a>
+          ) : null}
         </article>
       ))}
     </div>
+  );
+}
+
+function CertificationsTab() {
+  return (
+    <>
+      <CertGrid items={certifications} />
+      <h3 className="cert-subhead">Courses &amp; assessments</h3>
+      <CertGrid items={courses} />
+    </>
   );
 }
 
@@ -133,6 +158,21 @@ function SkillsTab() {
 
 export default function Credentials() {
   const [tab, setTab] = useState<Tab>("Experience");
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const onTabKeyDown = (e: React.KeyboardEvent, index: number) => {
+    const last = TABS.length - 1;
+    const next =
+      e.key === "ArrowRight" ? (index === last ? 0 : index + 1)
+      : e.key === "ArrowLeft" ? (index === 0 ? last : index - 1)
+      : e.key === "Home" ? 0
+      : e.key === "End" ? last
+      : null;
+    if (next === null) return;
+    e.preventDefault();
+    setTab(TABS[next]);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
     <section className="section section-alt" id="credentials">
@@ -142,10 +182,18 @@ export default function Credentials() {
         <p className="section-sub">Every role, certification, degree, and skill — straight from my LinkedIn profile.</p>
 
         <div className="tabs" role="tablist" aria-label="Experience and credentials">
-          {TABS.map((t) => (
+          {TABS.map((t, i) => (
             <button
               key={t}
+              type="button"
               role="tab"
+              id={`credentials-tab-${i}`}
+              aria-controls="credentials-panel"
+              tabIndex={tab === t ? 0 : -1}
+              ref={(el) => {
+                tabRefs.current[i] = el;
+              }}
+              onKeyDown={(e) => onTabKeyDown(e, i)}
               aria-selected={tab === t}
               className={`tab ${tab === t ? "tab-active" : ""}`}
               onClick={() => setTab(t)}
@@ -155,7 +203,13 @@ export default function Credentials() {
           ))}
         </div>
 
-        <div className="tab-panel">
+        <div
+          className="tab-panel"
+          id="credentials-panel"
+          role="tabpanel"
+          tabIndex={0}
+          aria-labelledby={`credentials-tab-${TABS.indexOf(tab)}`}
+        >
           {tab === "Experience" && <ExperienceTab />}
           {tab === "Certifications" && <CertificationsTab />}
           {tab === "Education" && <EducationTab />}

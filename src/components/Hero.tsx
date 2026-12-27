@@ -1,4 +1,4 @@
-import { about, coreSkills, profile } from "@/data/portfolio";
+import { about, certifications, coreSkills, profile } from "@/data/portfolio";
 import CopilotRibbon from "./CopilotRibbon";
 import ProfileOrbit from "./ProfileOrbit";
 
@@ -18,8 +18,8 @@ export default function Hero() {
           <p className="hero-headline">{profile.headline}</p>
 
           <p className="hero-proof">
-            <strong>{profile.connections}</strong> connections&nbsp;&nbsp;·&nbsp;&nbsp;
-            <strong>{profile.followers}</strong> followers&nbsp;&nbsp;·&nbsp;&nbsp;{profile.location}
+            <strong>{profile.yearsExperience}</strong> years of experience&nbsp;&nbsp;·&nbsp;&nbsp;
+            <strong>{certifications.length}</strong> certifications&nbsp;&nbsp;·&nbsp;&nbsp;{profile.location}
           </p>
 
           <div className="hero-ctas">
@@ -28,6 +28,9 @@ export default function Hero() {
             </a>
             <a className="btn btn-outline btn-lg" href={`mailto:${profile.email}`}>
               Email me
+            </a>
+            <a className="btn btn-outline btn-lg" href={profile.resumePath} download>
+              Download résumé
             </a>
           </div>
 

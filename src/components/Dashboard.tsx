@@ -8,8 +8,8 @@ function monthIndex(ym: string): number {
 }
 
 const ISSUER_COLORS: Record<string, string> = {
+  Anthropic: "#D97757",
   Microsoft: "#0067B8",
-  LinkedIn: "#0A66C2",
   AWS: "#FF9900",
 };
 
@@ -108,8 +108,9 @@ function SkillBars() {
 // ── career timeline from real role dates ─────────────────────────────────────
 
 const TIMELINE_START = monthIndex("2018-01");
-const TIMELINE_END = monthIndex("2027-01");
-const PRESENT = monthIndex("2026-10");
+// The site is a static export, so "present" is the month of the last build.
+const PRESENT = new Date().getFullYear() * 12 + new Date().getMonth();
+const TIMELINE_END = PRESENT + 2;
 
 function pct(ym: string): number {
   return ((monthIndex(ym) - TIMELINE_START) / (TIMELINE_END - TIMELINE_START)) * 100;
@@ -183,10 +184,10 @@ function Timeline() {
 
 export default function Dashboard() {
   const kpis = [
-    { value: String(certifications.length), label: "Certifications" },
-    { value: String(profile.linkedInSkillCount), label: "LinkedIn skills" },
-    { value: profile.connections, label: "Connections" },
-    { value: String(profile.followers), label: "Followers" },
+    { value: profile.yearsExperience, label: "Years of experience" },
+    { value: String(certifications.length), label: "Certifications earned" },
+    { value: String(skillGroups.reduce((n, g) => n + g.skills.length, 0)), label: "Skills" },
+    { value: profile.connections, label: "LinkedIn connections" },
   ];
 
   return (
