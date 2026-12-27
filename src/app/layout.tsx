@@ -1,28 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { coreSkills, profile } from "@/data/portfolio";
-
-const title = `${profile.name} — SharePoint & Power Platform Developer`;
-const description =
-  "SharePoint and Power Platform developer with 8+ years of experience in SPFx, Power Apps, Power Automate, Dataverse, SharePoint migration, and Copilot agents. Open to work in the United States or remote.";
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  jobTitle: "SharePoint & Power Platform Developer",
-  url: profile.siteUrl,
-  image: `${profile.siteUrl}/profile.jpg`,
-  email: `mailto:${profile.email}`,
-  sameAs: [profile.linkedInUrl],
-  knowsAbout: coreSkills,
-};
+import { profile } from "@/data/portfolio";
+import { jsonLd, seoDescription as description, seoTitle as title } from "@/data/seo";
 
 export const metadata: Metadata = {
   title,
   description,
   metadataBase: new URL(profile.siteUrl),
   alternates: { canonical: "/" },
+  authors: [{ name: profile.name, url: profile.siteUrl }],
+  robots: { index: true, follow: true, "max-image-preview": "large" },
   openGraph: {
     type: "profile",
     url: "/",
@@ -58,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>{children}</body>
     </html>

@@ -15,6 +15,13 @@ import {
 const TABS = ["Experience", "Certifications", "Education", "Skills & Languages"] as const;
 type Tab = (typeof TABS)[number];
 
+const PANELS: Record<Tab, () => React.JSX.Element> = {
+  Experience: ExperienceTab,
+  Certifications: CertificationsTab,
+  Education: EducationTab,
+  "Skills & Languages": SkillsTab,
+};
+
 function ExperienceTab() {
   return (
     <div className="exp-list">
@@ -97,6 +104,7 @@ function CertGrid({ items }: { items: Credential[] }) {
 function CertificationsTab() {
   return (
     <>
+      <h3 className="cert-subhead">Certifications</h3>
       <CertGrid items={certifications} />
       <h3 className="cert-subhead">Courses &amp; assessments</h3>
       <CertGrid items={courses} />
@@ -177,8 +185,8 @@ export default function Credentials() {
   return (
     <section className="section section-alt" id="credentials">
       <div className="section-inner">
-        <p className="section-eyebrow">Experience &amp; credentials</p>
-        <h2 className="section-title">Everything in one place</h2>
+        <p className="section-eyebrow">Everything in one place</p>
+        <h2 className="section-title">Experience, certifications &amp; skills</h2>
         <p className="section-sub">Every role, certification, degree, and skill — straight from my LinkedIn profile.</p>
 
         <div className="tabs" role="tablist" aria-label="Experience and credentials">
@@ -188,7 +196,7 @@ export default function Credentials() {
               type="button"
               role="tab"
               id={`credentials-tab-${i}`}
-              aria-controls="credentials-panel"
+              aria-controls={`credentials-panel-${i}`}
               tabIndex={tab === t ? 0 : -1}
               ref={(el) => {
                 tabRefs.current[i] = el;
@@ -203,18 +211,23 @@ export default function Credentials() {
           ))}
         </div>
 
-        <div
-          className="tab-panel"
-          id="credentials-panel"
-          role="tabpanel"
-          tabIndex={0}
-          aria-labelledby={`credentials-tab-${TABS.indexOf(tab)}`}
-        >
-          {tab === "Experience" && <ExperienceTab />}
-          {tab === "Certifications" && <CertificationsTab />}
-          {tab === "Education" && <EducationTab />}
-          {tab === "Skills & Languages" && <SkillsTab />}
-        </div>
+        {/* Every panel is in the page, so search engines can read the hidden ones too. */}
+        {TABS.map((t, i) => {
+          const Panel = PANELS[t];
+          return (
+            <div
+              key={t}
+              className="tab-panel"
+              id={`credentials-panel-${i}`}
+              role="tabpanel"
+              tabIndex={0}
+              aria-labelledby={`credentials-tab-${i}`}
+              hidden={tab !== t}
+            >
+              <Panel />
+            </div>
+          );
+        })}
       </div>
     </section>
   );

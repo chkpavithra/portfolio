@@ -1,0 +1,24 @@
+# This folder sits inside devrapper.com's web root, so /pavithra/ there would be a second copy of the site.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+RewriteCond %{HTTP_HOST} ^(www\.)?devrapper\.com$ [NC]
+RewriteRule ^(.*)$ https://pavithra.devrapper.com/$1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ https://pavithra.devrapper.com/ [R=301,L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+# Without this, browsers may keep showing a saved copy of the page for days after an update.
+<FilesMatch "\.(html|txt|xml|pdf)$">
+Header always set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

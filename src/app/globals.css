@@ -1085,6 +1085,10 @@ a:hover {
   margin: 34px 0 16px;
 }
 
+.cert-subhead:first-child {
+  margin-top: 0;
+}
+
 .badge-expired {
   display: inline-block;
   margin-top: 10px;
