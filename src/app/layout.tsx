@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import JsonLd from "@/components/JsonLd";
 import { profile } from "@/data/portfolio";
-import { jsonLd, seoDescription as description, seoTitle as title } from "@/data/seo";
+import { siteJsonLd, seoDescription as description, seoTitle as title } from "@/data/seo";
 
 export const metadata: Metadata = {
   title,
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={siteJsonLd} />
       </head>
       <body>{children}</body>
     </html>

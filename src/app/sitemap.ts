@@ -1,8 +1,13 @@
 import type { MetadataRoute } from "next";
 import { profile } from "@/data/portfolio";
+import { rolePages } from "@/data/rolePages";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${profile.siteUrl}/`, lastModified: new Date(), images: [`${profile.siteUrl}/profile.jpg`] }];
+  const lastModified = new Date();
+  return [
+    { url: `${profile.siteUrl}/`, lastModified, images: [`${profile.siteUrl}/profile.jpg`] },
+    ...rolePages.map((r) => ({ url: `${profile.siteUrl}/${r.slug}/`, lastModified })),
+  ];
 }

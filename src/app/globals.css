@@ -1888,3 +1888,89 @@ a:hover {
     animation: none !important;
   }
 }
+
+/* ── Role pages ───────────────────────────────────────────────────────────── */
+
+.role-top {
+  padding-top: 150px;
+}
+
+.role-title {
+  font-size: clamp(34px, 6vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.role-lead {
+  margin-bottom: 14px;
+}
+
+.role-meta {
+  margin-bottom: 26px;
+}
+
+.role-columns {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px 72px;
+}
+
+.role-columns h2 {
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.role-columns > div > :not(h2) + h2 {
+  margin-top: 36px;
+}
+
+.role-work {
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+
+.role-work h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.role-where,
+.role-certs span {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.role-certs {
+  list-style: none;
+  padding: 0;
+}
+
+.role-certs li + li {
+  margin-top: 14px;
+}
+
+.role-certs a,
+.role-links a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.role-certs span {
+  display: block;
+}
+
+.role-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  list-style: none;
+  padding: 0;
+  margin-top: 18px;
+}
+
+@media (max-width: 860px) {
+  .role-columns {
+    grid-template-columns: 1fr;
+  }
+}

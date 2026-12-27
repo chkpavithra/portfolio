@@ -1,4 +1,5 @@
 import { solutions } from "@/data/portfolio";
+import { rolePages } from "@/data/rolePages";
 
 /** Representative mock UI for a SharePoint portal. */
 function PortalVisual() {
@@ -118,6 +119,14 @@ export default function Toolkit() {
             );
           })}
         </div>
+
+        <ul className="role-links" aria-label="Roles I work in">
+          {rolePages.map((r) => (
+            <li key={r.slug}>
+              <a href={`/${r.slug}/`}>{r.title}</a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

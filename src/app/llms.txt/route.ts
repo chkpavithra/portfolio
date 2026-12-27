@@ -1,4 +1,5 @@
 import { about, certifications, courses, education, experience, languages, profile, skillGroups, type Credential } from "@/data/portfolio";
+import { rolePages } from "@/data/rolePages";
 import { alternateName, roles, seoDescription } from "@/data/seo";
 
 export const dynamic = "force-static";
@@ -23,6 +24,10 @@ Roles: ${roles.join(", ")}
 - Resume (PDF): ${profile.siteUrl}${profile.resumePath}
 - LinkedIn: ${profile.linkedInUrl}
 - Location: ${profile.location}
+
+## Role pages
+
+${rolePages.map((r) => `- [${r.title}](${profile.siteUrl}/${r.slug}/): ${r.description}`).join("\n")}
 
 ## About
 

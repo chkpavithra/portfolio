@@ -1,5 +1,6 @@
 // Search and link-preview metadata, derived from portfolio.ts so it never drifts from the page.
 import { certifications, coreSkills, education, profile, skillGroups } from "./portfolio";
+import type { RolePage } from "./rolePages";
 
 const site = `${profile.siteUrl}/`;
 
@@ -25,7 +26,8 @@ export const alternateName = "Chandrasekhar Pavithra";
 const person = { "@id": `${site}#person` };
 const school = (name: string) => ({ "@type": "CollegeOrUniversity", name });
 
-export const jsonLd = {
+/** On every page: who this site is about. */
+export const siteJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -36,15 +38,6 @@ export const jsonLd = {
       alternateName,
       inLanguage: "en",
       publisher: person,
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": `${site}#page`,
-      url: site,
-      name: seoTitle,
-      description: seoDescription,
-      isPartOf: { "@id": `${site}#website` },
-      mainEntity: person,
     },
     {
       "@type": "Person",
@@ -77,3 +70,39 @@ export const jsonLd = {
     },
   ],
 };
+
+export const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${site}#page`,
+  url: site,
+  name: seoTitle,
+  description: seoDescription,
+  isPartOf: { "@id": `${site}#website` },
+  mainEntity: person,
+};
+
+export function rolePageJsonLd(role: RolePage) {
+  const url = `${site}${role.slug}/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#page`,
+        url,
+        name: role.metaTitle,
+        description: role.description,
+        isPartOf: { "@id": `${site}#website` },
+        about: person,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: profile.name, item: site },
+          { "@type": "ListItem", position: 2, name: role.title, item: url },
+        ],
+      },
+    ],
+  };
+}
