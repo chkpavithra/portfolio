@@ -15,6 +15,7 @@ export default function Hero() {
         <div className="hero-text">
           <span className="badge-open">● {profile.openToWork}</span>
           <h1 className="hero-name">{profile.name}</h1>
+          <p className="hero-alias">Also known as {profile.shortName}</p>
           <p className="hero-headline">{profile.headline}</p>
 
           <p className="hero-proof">

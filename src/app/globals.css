@@ -616,6 +616,12 @@ a:hover {
   max-width: 800px;
 }
 
+.hero-alias {
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
 .hero-headline {
   font-size: clamp(17px, 2.4vw, 22px);
   color: var(--ink-soft);

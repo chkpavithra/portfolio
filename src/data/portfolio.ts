@@ -6,6 +6,8 @@
 
 export const profile = {
   name: "Pavithra Chandrasekhar",
+  /** The short form used on some certificates, and what some people search for. */
+  shortName: "Pavithra C",
   pronouns: "She/Her",
   headline:
     "SharePoint & Power Platform Developer | SPFx, React, TypeScript | Power Apps, Power Automate, Dataverse | SharePoint Migration | Microsoft 365 | Copilot & AI Integrations | Azure, AWS & Claude Certified",

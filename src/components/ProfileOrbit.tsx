@@ -114,7 +114,7 @@ export default function ProfileOrbit() {
         {/* the photo */}
         <div className="orbit-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/profile.jpg" alt="Pavithra Chandrasekhar" width={480} height={480} />
+          <img src="/profile.jpg" alt="Pavithra Chandrasekhar (Pavithra C), SharePoint and Power Platform developer" width={480} height={480} />
         </div>
 
         {/* orbiting tool badges */}

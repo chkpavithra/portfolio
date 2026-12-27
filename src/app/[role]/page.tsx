@@ -51,7 +51,9 @@ export default async function RolePageView({ params }: Props) {
         <section className="section role-top">
           <div className="section-inner">
             <p className="section-eyebrow">
-              <a href="/">{profile.name}</a>
+              <a href="/">
+                {profile.name} ({profile.shortName})
+              </a>
             </p>
             <h1 className="role-title">{role.title}</h1>
             <p className="section-sub role-lead">{role.lead}</p>

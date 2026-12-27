@@ -1,6 +1,6 @@
 import { about, certifications, courses, education, experience, languages, profile, skillGroups, type Credential } from "@/data/portfolio";
 import { rolePages } from "@/data/rolePages";
-import { alternateName, roles, seoDescription } from "@/data/seo";
+import { alternateNames, roles, seoDescription } from "@/data/seo";
 
 export const dynamic = "force-static";
 
@@ -13,7 +13,7 @@ export function GET() {
 
 > ${seoDescription} ${profile.openToWork}.
 
-Also written: ${alternateName}
+Also written: ${alternateNames.join(", ")}
 
 Roles: ${roles.join(", ")}
 

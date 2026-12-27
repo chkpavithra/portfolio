@@ -4,10 +4,10 @@ import type { RolePage } from "./rolePages";
 
 const site = `${profile.siteUrl}/`;
 
-export const seoTitle = `${profile.name} | SharePoint & Power Platform Developer`;
+export const seoTitle = `${profile.name} (${profile.shortName}) | SharePoint & Power Platform Developer`;
 
 /** Kept under 160 characters so search results show it whole. */
-export const seoDescription = `SharePoint and Power Platform developer, ${profile.yearsExperience} years. SPFx, Power Apps, Power Automate, Dataverse, Copilot agents. Claude Certified Architect.`;
+export const seoDescription = `${profile.shortName}, SharePoint and Power Platform developer, ${profile.yearsExperience} years. SPFx, Power Apps, Power Automate, Copilot agents. Claude Certified Architect.`;
 
 /** Job titles recruiters search for. */
 export const roles = [
@@ -21,7 +21,7 @@ export const roles = [
   "AI Agent Developer",
 ];
 
-export const alternateName = "Chandrasekhar Pavithra";
+export const alternateNames = [profile.shortName, "Chandrasekhar Pavithra"];
 
 const person = { "@id": `${site}#person` };
 const school = (name: string) => ({ "@type": "CollegeOrUniversity", name });
@@ -35,7 +35,7 @@ export const siteJsonLd = {
       "@id": `${site}#website`,
       url: site,
       name: profile.name,
-      alternateName,
+      alternateName: alternateNames,
       inLanguage: "en",
       publisher: person,
     },
@@ -45,7 +45,7 @@ export const siteJsonLd = {
       name: profile.name,
       givenName: "Pavithra",
       familyName: "Chandrasekhar",
-      alternateName,
+      alternateName: alternateNames,
       url: site,
       email: `mailto:${profile.email}`,
       image: `${site}profile.jpg`,
