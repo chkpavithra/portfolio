@@ -1714,3 +1714,41 @@ a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── About page ───────────────────────────────────────────────────────────── */
+
+.about-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px 72px;
+  align-items: start;
+}
+
+.about-text {
+  max-width: 65ch;
+  margin-top: 16px;
+}
+
+.about-photo {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 50%;
+}
+
+.hero-about a,
+.footer a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .about-top {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    max-width: 180px;
+    order: -1;
+  }
+}

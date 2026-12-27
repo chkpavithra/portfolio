@@ -19,7 +19,11 @@ export const profile = {
   resumePath: "/Pavithra-Chandrasekhar-Resume.pdf",
   openToWork: "Open to work · United States | Remote",
   linkedInUrl: "https://www.linkedin.com/in/pavithra-chandrasekhar-0906a0206",
+  /** For search engines only: the public page is nearly empty, so the site does not link to it. */
+  microsoftLearnUrl: "https://learn.microsoft.com/en-us/users/pavithrachandrasekhar-2110/",
   email: "chkpavithra@gmail.com",
+  /** Change this when the profile content changes; search engines read it. */
+  updated: "2026-12-27",
 };
 
 export const about: string[] = [

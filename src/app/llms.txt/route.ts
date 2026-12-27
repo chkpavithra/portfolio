@@ -23,6 +23,7 @@ Roles: ${roles.join(", ")}
 - Website: ${profile.siteUrl}/
 - Resume (PDF): ${profile.siteUrl}${profile.resumePath}
 - LinkedIn: ${profile.linkedInUrl}
+- About: ${profile.siteUrl}/about/
 - Location: ${profile.location}
 
 ## Role pages

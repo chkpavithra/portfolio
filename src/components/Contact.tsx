@@ -34,7 +34,10 @@ export function Footer() {
   return (
     <footer className="footer">
       <p>
-        {profile.name} ({profile.shortName}) · SharePoint &amp; Power Platform Developer · {profile.location}
+        <a href="/about/">
+          {profile.name} ({profile.shortName})
+        </a>{" "}
+        · SharePoint &amp; Power Platform Developer · {profile.location}
       </p>
       <p className="footer-small">
         <a href={profile.linkedInUrl} target="_blank" rel="noreferrer">

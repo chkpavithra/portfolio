@@ -35,7 +35,9 @@ export default function Hero() {
             </a>
           </div>
 
-          <p className="hero-about">{about[0]}</p>
+          <p className="hero-about">
+            {about[0]} <a href="/about/">More about {profile.name}</a>
+          </p>
 
           <ul className="chip-row" aria-label="Core skills">
             {coreSkills.map((skill) => (
