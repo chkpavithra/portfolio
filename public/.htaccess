@@ -37,7 +37,8 @@ Header always set Cache-Control "no-cache"
 <FilesMatch "\.(html|md)$">
 Header always set Cache-Control "private, no-cache"
 Header append Vary Accept
-Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </md/index.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Profile\""
+# Single quotes: LiteSpeed sends escaped double quotes with their backslashes.
+Header always set Link '</llms.txt>; rel="describedby"; type="text/plain", </md/index.md>; rel="alternate"; type="text/markdown"'
 </FilesMatch>
 
 <FilesMatch "^server-card\.json$">

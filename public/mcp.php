@@ -186,11 +186,12 @@ function search(string $query): string
             $haystack = mb_strtolower($section);
             $found = count(array_filter($words, fn ($word) => str_contains($haystack, $word)));
             if ($found > 0) {
-                $hits[] = ['found' => $found, 'text' => trim($section) . "\n\nSource: " . pageUrl($page)];
+                $times = array_sum(array_map(fn ($word) => substr_count($haystack, $word), $words));
+                $hits[] = ['rank' => [$found, $times], 'text' => trim($section) . "\n\nSource: " . pageUrl($page)];
             }
         }
     }
-    usort($hits, fn ($a, $b) => $b['found'] <=> $a['found']);
+    usort($hits, fn ($a, $b) => $b['rank'] <=> $a['rank']);
     return implode("\n\n---\n\n", array_column(array_slice($hits, 0, 5), 'text'));
 }
 
