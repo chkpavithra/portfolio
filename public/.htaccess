@@ -1,0 +1,50 @@
+# This folder sits inside devrapper.com's web root, so /pavithra/ there would be a second copy of the site.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+RewriteCond %{HTTP_HOST} ^(www\.)?devrapper\.com$ [NC]
+RewriteRule ^(.*)$ https://pavithra.devrapper.com/$1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ https://pavithra.devrapper.com/ [R=301,L]
+
+# MCP endpoint for AI agents.
+RewriteRule ^mcp/?$ mcp.php [L]
+
+# Clients that ask for Markdown get the Markdown copy of the page.
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^$ md/index.md [L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^(about|contact|legal|[a-z-]+-developer)/?$ md/$1.md [L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+AddType text/markdown .md
+AddCharset utf-8 .md
+
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+# Without this, browsers may keep showing a saved copy of the page for days after an update.
+<FilesMatch "\.(html|txt|xml|pdf)$">
+Header always set Cache-Control "no-cache"
+</FilesMatch>
+
+# One address can return HTML or Markdown, so shared caches must not mix them up.
+<FilesMatch "\.(html|md)$">
+Header always set Cache-Control "private, no-cache"
+Header append Vary Accept
+# Single quotes: LiteSpeed sends escaped double quotes with their backslashes.
+Header always set Link '</llms.txt>; rel="describedby"; type="text/plain", </md/index.md>; rel="alternate"; type="text/markdown"'
+</FilesMatch>
+
+<FilesMatch "^server-card\.json$">
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "GET"
+Header always set Access-Control-Allow-Headers "Content-Type"
+Header always set Cache-Control "public, max-age=3600"
+</FilesMatch>
+</IfModule>

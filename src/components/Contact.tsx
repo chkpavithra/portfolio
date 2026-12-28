@@ -21,6 +21,9 @@ export default function Contact() {
           <a className="btn btn-outline btn-lg" href={`mailto:${profile.email}`}>
             {profile.email}
           </a>
+          <a className="btn btn-outline btn-lg" href={profile.resumePath} download>
+            Download résumé
+          </a>
         </div>
       </div>
     </section>
@@ -31,8 +34,16 @@ export function Footer() {
   return (
     <footer className="footer">
       <p>
-        {profile.name} · SharePoint &amp; Power Platform Developer · {profile.location}
+        <a href="/about/">
+          {profile.name} ({profile.shortName})
+        </a>{" "}
+        · SharePoint &amp; Power Platform Developer · {profile.location}
       </p>
+      <nav className="footer-links" aria-label="More pages">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/legal/">Privacy and terms</a>
+      </nav>
       <p className="footer-small">
         <a href={profile.linkedInUrl} target="_blank" rel="noreferrer">
           LinkedIn

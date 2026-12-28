@@ -160,7 +160,7 @@ export default function ChatBot() {
             </button>
           </header>
 
-          <div className="chat-messages" ref={scrollRef}>
+          <div className="chat-messages" role="log" aria-live="polite" ref={scrollRef}>
             {messages.map((m) => (
               <div key={m.id} className={`chat-msg chat-msg-${m.role}`}>
                 {m.role === "bot" ? <AnswerText text={m.text} /> : <p>{m.text}</p>}

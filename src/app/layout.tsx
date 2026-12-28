@@ -1,10 +1,26 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./demos.css";
+import JsonLd from "@/components/JsonLd";
 import { profile } from "@/data/portfolio";
+import { siteJsonLd, seoDescription as description, seoTitle as title } from "@/data/seo";
 
 export const metadata: Metadata = {
-  title: `${profile.name} — SharePoint & Power Platform Developer`,
-  description: profile.headline,
+  title,
+  description,
+  metadataBase: new URL(profile.siteUrl),
+  alternates: { canonical: "/" },
+  authors: [{ name: profile.name, url: profile.siteUrl }],
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: profile.name,
+    title,
+    description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: title }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
 };
 
 // Runs before first paint: applies the persisted theme choice, or the
@@ -31,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <JsonLd data={siteJsonLd} />
       </head>
       <body>{children}</body>
     </html>

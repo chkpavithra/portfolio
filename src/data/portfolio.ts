@@ -1,21 +1,29 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Portfolio content — SINGLE SOURCE OF TRUTH for the whole site.
-// All facts come from Pavithra's LinkedIn profile (extracted 2026-10-03).
+// All facts come from Pavithra's LinkedIn profile (last synced 2026-12-27).
 // Edit content here only; every component reads from this file.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const profile = {
   name: "Pavithra Chandrasekhar",
+  /** The short form used on some certificates, and what some people search for. */
+  shortName: "Pavithra C",
   pronouns: "She/Her",
   headline:
-    "SharePoint & Power Platform Developer | SPFx, React, TypeScript | Power Apps, Power Automate, Dataverse | SharePoint Migration | Microsoft 365 | Copilot & AI Integrations | Azure & AWS Certified",
+    "SharePoint & Power Platform Developer | SPFx, React, TypeScript | Power Apps, Power Automate, Dataverse | SharePoint Migration | Microsoft 365 | Copilot & AI Integrations | Azure, AWS & Claude Certified",
   location: "Newark, Delaware, United States",
   connections: "500+",
-  followers: 831,
-  linkedInSkillCount: 32,
+  /** Continuous work history since May 2018 (see `experience`). */
+  yearsExperience: "8+",
+  siteUrl: "https://pavithra.devrapper.com",
+  resumePath: "/Pavithra-Chandrasekhar-Resume.pdf",
   openToWork: "Open to work · United States | Remote",
   linkedInUrl: "https://www.linkedin.com/in/pavithra-chandrasekhar-0906a0206",
+  /** For search engines only: the public page is nearly empty, so the site does not link to it. */
+  microsoftLearnUrl: "https://learn.microsoft.com/en-us/users/pavithrachandrasekhar-2110/",
   email: "chkpavithra@gmail.com",
+  /** Change this when the profile content changes; search engines read it. */
+  updated: "2026-12-27",
 };
 
 export const about: string[] = [
@@ -65,7 +73,7 @@ export interface Role {
   end: string;
   startLabel: string;
   endLabel: string;
-  durationLabel: string;
+  durationLabel?: string;
   contributions: Contribution[];
   technologies: string[];
 }
@@ -74,16 +82,50 @@ export interface Company {
   company: string;
   employmentType: string;
   location?: string;
-  note?: string;
   roles: Role[];
 }
 
 export const experience: Company[] = [
   {
+    company: "Self-Employed",
+    employmentType: "Freelance",
+    location: "Remote",
+    roles: [
+      {
+        title: "Microsoft 365 Developer | Power Platform, Copilot & AI Consultant",
+        start: "2024-09",
+        end: "present",
+        startLabel: "Sep 2024",
+        endLabel: "Present",
+        contributions: [
+          {
+            heading: "Power Platform & SharePoint",
+            text: "Deliver SharePoint Online and Power Platform solutions, including Power Apps, Power Automate, and Dataverse, for business and operational requirements as an independent contractor.",
+          },
+          {
+            heading: "Copilot & AI",
+            text: "Build Copilot Studio agents and AI-assisted workflows, and implement AI across solutions.",
+          },
+          {
+            heading: "Delivery",
+            text: "Support Power Platform solutions through testing, deployment, and documentation.",
+          },
+        ],
+        technologies: [
+          "SharePoint Online",
+          "Power Apps",
+          "Power Automate",
+          "Dataverse",
+          "Power BI",
+          "Copilot Studio",
+        ],
+      },
+    ],
+  },
+  {
     company: "DXC Technology",
     employmentType: "Full-time · 4 yrs 4 mos",
     location: "Bengaluru, Karnataka, India",
-    note: "Client work including Zurich North America",
     roles: [
       {
         title: "Analyst 1 Cloud Engineer",
@@ -95,15 +137,15 @@ export const experience: Company[] = [
         contributions: [
           {
             heading: "SharePoint Internal Portal Implementation",
-            text: "Led the end-to-end development and deployment of internal SharePoint portals, ensuring seamless integration with organizational workflows. Designed intuitive user interfaces and dashboards to enhance employee collaboration and streamline access to critical information. Utilized modern SharePoint frameworks (SPFx) and REST APIs for scalable and performance-optimized solutions.",
+            text: "Led end-to-end development and deployment of internal SharePoint portals, with intuitive interfaces and dashboards that give employees faster access to critical information. Built with SPFx and REST APIs.",
           },
           {
             heading: "Power Apps Projects",
-            text: "Spearheaded multiple Power Apps projects, leveraging Canvas and Model-Driven Apps to meet diverse business requirements. Designed and implemented complex data models, workflows, and user-friendly applications that automated manual processes and improved efficiency. Integrated Power Apps with SharePoint, Power Automate, and other Microsoft 365 tools for end-to-end business process automation.",
+            text: "Led multiple Canvas and Model-Driven app projects, designing the data models and workflows that automated manual processes, and integrated them with SharePoint, Power Automate, and Microsoft 365.",
           },
           {
             heading: "Team Leadership",
-            text: "Successfully led a team of developers on Power Apps projects, fostering a collaborative environment to achieve project milestones on time and within budget. Provided technical guidance and mentorship, ensuring high-quality deliverables and adherence to best practices in development and design. Acted as a liaison between business stakeholders and the development team, gathering requirements and translating them into actionable technical solutions.",
+            text: "Led a team of developers on Power Apps projects, giving technical guidance and mentorship, and turned stakeholder requirements into technical solutions.",
           },
         ],
         technologies: [
@@ -129,11 +171,11 @@ export const experience: Company[] = [
         contributions: [
           {
             heading: "SharePoint Migration Projects",
-            text: "Led the migration of legacy SharePoint environments to SharePoint Online, utilizing tools like Quest and Seascape to ensure a secure and efficient transition. Conducted thorough assessments of existing data structures and workflows to plan migration strategies tailored to client requirements. Automated repetitive migration tasks using PowerShell scripts, significantly reducing time and effort while ensuring data integrity. Collaborated with stakeholders to ensure compliance with organizational and regulatory standards during the migration process.",
+            text: "Led migrations of legacy SharePoint environments to SharePoint Online with Quest and Seascape: assessed data structures and workflows, planned the migration for each client, and automated repetitive tasks with PowerShell while protecting data integrity and compliance.",
           },
           {
             heading: "Optimizing Post-Migration Systems",
-            text: "Streamlined the migrated systems by implementing enhanced workflows and automating processes using Power Automate. Provided post-migration support, including troubleshooting and performance optimization, to ensure smooth adoption of the new SharePoint environment. Documented best practices and created comprehensive guides for future migrations, contributing to organizational knowledge sharing.",
+            text: "Rebuilt and automated workflows with Power Automate, provided post-migration troubleshooting and performance tuning, and wrote best-practice guides for future migrations.",
           },
         ],
         technologies: [
@@ -161,15 +203,15 @@ export const experience: Company[] = [
         durationLabel: "2 yrs 8 mos",
         contributions: [
           {
-            text: "Freelance Power Platform Developer | SharePoint Specialist — collaborated with various clients to design and implement business applications that drive efficiency and scalability.",
+            text: "Designed and built business applications for a range of freelance clients.",
           },
-          { text: "Developing Canvas and Model-Driven Power Apps." },
-          { text: "Automating workflows with Power Automate." },
+          { text: "Developed Canvas and Model-Driven Power Apps." },
+          { text: "Automated workflows with Power Automate." },
           {
-            text: "Creating advanced SharePoint SPFx web parts using modern frameworks like React and TypeScript.",
+            text: "Built SharePoint SPFx web parts with React and TypeScript.",
           },
           {
-            text: "Integrating Microsoft 365 tools to deliver seamless solutions.",
+            text: "Integrated Microsoft 365 tools into client solutions.",
           },
         ],
         technologies: ["Power Apps", "Power Automate", "SPFx", "React", "TypeScript", "Microsoft 365"],
@@ -180,44 +222,88 @@ export const experience: Company[] = [
 
 // ── Certifications ───────────────────────────────────────────────────────────
 
-export type CertIssuerGroup = "Microsoft" | "LinkedIn" | "AWS";
+export type CertIssuerGroup = "Anthropic" | "Microsoft" | "LinkedIn" | "AWS" | "TestGorilla";
 
-export interface Certification {
+export interface Credential {
   name: string;
   issuer: string;
   /** Used for the dashboard donut chart grouping. */
   issuerGroup: CertIssuerGroup;
+  /** Courses and assessments are listed apart from proctored certifications. */
+  kind: "certification" | "course";
   issuedLabel: string;
   expiresLabel?: string;
   expired?: boolean;
   credentialId?: string;
+  /** Public page where a recruiter can check the credential. */
+  verifyUrl?: string;
 }
 
-export const certifications: Certification[] = [
+export const credentials: Credential[] = [
+  {
+    name: "Claude Certified Architect – Professional (CCAR-P)",
+    issuer: "Anthropic",
+    issuerGroup: "Anthropic",
+    kind: "certification",
+    issuedLabel: "Issued Dec 2026",
+    expiresLabel: "Expires Dec 2027",
+    credentialId: "b296a077-1c2f-4827-b477-13a06f68b2b0",
+    verifyUrl: "https://www.credly.com/badges/b296a077-1c2f-4827-b477-13a06f68b2b0/public_url",
+  },
+  {
+    name: "Claude Certified Architect – Foundations (CCAR-F)",
+    issuer: "Anthropic",
+    issuerGroup: "Anthropic",
+    kind: "certification",
+    issuedLabel: "Issued Dec 2026",
+    expiresLabel: "Expires Dec 2027",
+    credentialId: "c4329cf9-c566-4807-a55f-ce2219bc126e",
+    verifyUrl: "https://www.credly.com/badges/c4329cf9-c566-4807-a55f-ce2219bc126e/public_url",
+  },
+  {
+    name: "Claude Certified Developer – Foundations (CCDV-F)",
+    issuer: "Anthropic",
+    issuerGroup: "Anthropic",
+    kind: "certification",
+    issuedLabel: "Issued Dec 2026",
+    expiresLabel: "Expires Dec 2027",
+    verifyUrl: "https://www.credly.com/badges/08c1e8c0-8e5f-4b2f-8723-46a7b534c4d6",
+  },
+  {
+    name: "Claude Certified Associate – Foundations (CCAO-F)",
+    issuer: "Anthropic",
+    issuerGroup: "Anthropic",
+    kind: "certification",
+    issuedLabel: "Issued Nov 2026",
+    expiresLabel: "Expires Nov 2027",
+    credentialId: "d8f6608d-e378-49e2-8601-d29e480f2eab",
+    verifyUrl: "https://www.credly.com/badges/d8f6608d-e378-49e2-8601-d29e480f2eab/public_url",
+  },
+  {
+    name: "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
+    issuer: "Microsoft",
+    issuerGroup: "Microsoft",
+    kind: "certification",
+    issuedLabel: "Issued Oct 2026",
+    expiresLabel: "Expires Oct 2027",
+    credentialId: "3C47C4E1AA45A7A1",
+    verifyUrl: "https://learn.microsoft.com/en-us/users/pavithrachandrasekhar-2110/credentials/3c47c4e1aa45a7a1",
+  },
   {
     name: "Microsoft Certified: Power Platform Developer Associate (PL-400)",
     issuer: "Microsoft",
     issuerGroup: "Microsoft",
+    kind: "certification",
     issuedLabel: "Issued Aug 2026",
     expiresLabel: "Expires Aug 2027",
     credentialId: "731A62AD7A50F131",
-  },
-  {
-    name: "Power BI Essential Training",
-    issuer: "LinkedIn",
-    issuerGroup: "LinkedIn",
-    issuedLabel: "Issued Dec 2024",
-  },
-  {
-    name: "SharePoint Workflow Automation: Nintex",
-    issuer: "LinkedIn",
-    issuerGroup: "LinkedIn",
-    issuedLabel: "Issued Dec 2024",
+    verifyUrl: "https://learn.microsoft.com/api/credentials/share/en-us/pavithrachandrasekhar-2110/731A62AD7A50F131?sharingId=54515882C5BDFA05",
   },
   {
     name: "AWS Certified Cloud Practitioner",
     issuer: "Amazon Web Services (AWS)",
     issuerGroup: "AWS",
+    kind: "certification",
     issuedLabel: "Issued Aug 2023",
     expiresLabel: "Expired Aug 2026",
     expired: true,
@@ -226,15 +312,45 @@ export const certifications: Certification[] = [
     name: "Microsoft Certified: Power Platform Fundamentals (PL-900)",
     issuer: "Microsoft",
     issuerGroup: "Microsoft",
+    kind: "certification",
     issuedLabel: "Issued Sep 2022",
+    verifyUrl: "https://www.credly.com/badges/e95b4e8f-950f-4d1b-b28e-7c1c0c865f99/linked_in_profile",
   },
   {
     name: "Microsoft Azure Fundamentals (AZ-900)",
     issuer: "Microsoft",
     issuerGroup: "Microsoft",
+    kind: "certification",
     issuedLabel: "Issued Jun 2021",
+    verifyUrl: "https://www.credly.com/badges/42cfbc13-874f-47f8-8256-fce7f98b7e32",
+  },
+  {
+    name: "Problem Solving – 97th percentile",
+    issuer: "TestGorilla",
+    issuerGroup: "TestGorilla",
+    kind: "course",
+    issuedLabel: "Issued Dec 2026",
+  },
+  {
+    name: "Power BI Essential Training",
+    issuer: "LinkedIn Learning",
+    issuerGroup: "LinkedIn",
+    kind: "course",
+    issuedLabel: "Issued Dec 2024",
+    verifyUrl: "https://www.linkedin.com/learning/certificates/bfaf5e8a340a74540090f071b1f9fa50b423a220665eb0e46c665769197f8c6d/",
+  },
+  {
+    name: "SharePoint Workflow Automation: Nintex",
+    issuer: "LinkedIn Learning",
+    issuerGroup: "LinkedIn",
+    kind: "course",
+    issuedLabel: "Issued Dec 2024",
+    verifyUrl: "https://www.linkedin.com/learning/certificates/a0b6e9fada5cef3d6982b64fce1542eade173d6c103fde10a4a8ba8bf3371245/",
   },
 ];
+
+export const certifications = credentials.filter((c) => c.kind === "certification");
+export const courses = credentials.filter((c) => c.kind === "course");
 
 // ── Education ────────────────────────────────────────────────────────────────
 
@@ -342,40 +458,3 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const languages: string[] = ["English", "Kannada", "Tamil", "Telugu"];
-
-// ── Toolkit / representative solution visuals ────────────────────────────────
-
-export interface SolutionCard {
-  title: string;
-  product: string;
-  color: string;
-  description: string;
-  points: string[];
-}
-
-export const solutions: SolutionCard[] = [
-  {
-    title: "SharePoint Online Portal",
-    product: "SharePoint · SPFx",
-    color: "#038387",
-    description:
-      "Internal portals with intuitive interfaces and dashboards that enhance employee collaboration and streamline access to critical information.",
-    points: ["SPFx web parts in React & TypeScript", "REST API integrations", "Dashboards for critical information"],
-  },
-  {
-    title: "Power Automate Approval Flow",
-    product: "Power Automate",
-    color: "#0066FF",
-    description:
-      "Automated approval and business workflows that replace manual processes and connect Power Apps, SharePoint, and Microsoft 365 end to end.",
-    points: ["Approval & business workflows", "End-to-end process automation", "Microsoft 365 integrations"],
-  },
-  {
-    title: "Dataverse Data Model",
-    product: "Dataverse · Power Apps",
-    color: "#018574",
-    description:
-      "Complex data models behind Canvas and Model-Driven Apps, designed to meet diverse business requirements and scale with the organization.",
-    points: ["Canvas & Model-Driven Apps", "Complex data models", "SharePoint & M365 integration"],
-  },
-];

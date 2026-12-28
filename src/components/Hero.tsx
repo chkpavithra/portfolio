@@ -1,4 +1,4 @@
-import { about, coreSkills, profile } from "@/data/portfolio";
+import { about, certifications, coreSkills, profile } from "@/data/portfolio";
 import CopilotRibbon from "./CopilotRibbon";
 import ProfileOrbit from "./ProfileOrbit";
 
@@ -15,11 +15,12 @@ export default function Hero() {
         <div className="hero-text">
           <span className="badge-open">● {profile.openToWork}</span>
           <h1 className="hero-name">{profile.name}</h1>
+          <p className="hero-alias">Also known as {profile.shortName}</p>
           <p className="hero-headline">{profile.headline}</p>
 
           <p className="hero-proof">
-            <strong>{profile.connections}</strong> connections&nbsp;&nbsp;·&nbsp;&nbsp;
-            <strong>{profile.followers}</strong> followers&nbsp;&nbsp;·&nbsp;&nbsp;{profile.location}
+            <strong>{profile.yearsExperience}</strong> years of experience&nbsp;&nbsp;·&nbsp;&nbsp;
+            <strong>{certifications.length}</strong> certifications&nbsp;&nbsp;·&nbsp;&nbsp;{profile.location}
           </p>
 
           <div className="hero-ctas">
@@ -29,9 +30,14 @@ export default function Hero() {
             <a className="btn btn-outline btn-lg" href={`mailto:${profile.email}`}>
               Email me
             </a>
+            <a className="btn btn-outline btn-lg" href={profile.resumePath} download>
+              Download résumé
+            </a>
           </div>
 
-          <p className="hero-about">{about[0]}</p>
+          <p className="hero-about">
+            {about[0]} <a href="/about/">More about {profile.name}</a>
+          </p>
 
           <ul className="chip-row" aria-label="Core skills">
             {coreSkills.map((skill) => (

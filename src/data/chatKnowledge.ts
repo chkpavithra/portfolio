@@ -10,7 +10,7 @@
 // back to an email redirect, per Pavithra's request.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { profile, skillGroups, topSkills, certifications, education, languages } from "./portfolio";
+import { profile, skillGroups, topSkills, certifications, courses, education, languages } from "./portfolio";
 
 export const CHAT_GREETING =
   "Hi, I'm Pavithra's portfolio assistant. Ask me about her experience, skills, or certifications.";
@@ -41,13 +41,15 @@ const skillsAnswer = [
 ].join("\n");
 
 const certificationsAnswer = [
-  `She holds ${certifications.length} certifications:`,
+  `She has earned ${certifications.length} certifications:`,
   ...certifications.map(
     (c) =>
       `• ${c.name} — ${c.issuer} (${c.issuedLabel}${c.expiresLabel ? ` · ${c.expiresLabel}` : ""})${
         c.credentialId ? ` · Credential ID ${c.credentialId}` : ""
       }`,
   ),
+  "She has also completed these courses and assessments:",
+  ...courses.map((c) => `• ${c.name} — ${c.issuer} (${c.issuedLabel})`),
 ].join("\n");
 
 const educationAnswer = [
@@ -68,14 +70,14 @@ export const KNOWLEDGE: KnowledgeChunk[] = [
     topic: "Nintex",
     keywords: ["nintex"],
     answer:
-      "She holds a LinkedIn certification in SharePoint Workflow Automation: Nintex (issued Dec 2024), complementing her Power Automate workflow automation work at DXC Technology and as a freelancer.",
+      "She completed the LinkedIn Learning course SharePoint Workflow Automation: Nintex (issued Dec 2024), complementing her Power Automate workflow automation work at DXC Technology and as a freelancer.",
   },
   {
     id: "cloud",
     topic: "Azure & cloud",
     keywords: ["azure", "cloud", "logic apps", "aws", "aws certified", "amazon web services"],
     answer:
-      "She is Microsoft Azure Fundamentals (AZ-900) certified, worked with Azure services in her DXC Technology role, and has Azure Logic Apps among her top LinkedIn skills. She also earned the AWS Certified Cloud Practitioner credential (issued Aug 2023; it expired in Aug 2026).",
+      "She holds the Microsoft Certified: Azure AI Apps and Agents Developer Associate (Oct 2026) and Azure Fundamentals (AZ-900) credentials, worked with Azure services in her DXC Technology role, and has Azure Logic Apps among her top LinkedIn skills. She also earned the AWS Certified Cloud Practitioner credential (issued Aug 2023; it expired in Aug 2026).",
   },
   {
     id: "dataverse",
@@ -113,7 +115,7 @@ export const KNOWLEDGE: KnowledgeChunk[] = [
       "workflows",
     ],
     answer:
-      "Power Automate is one of her top skills. She builds automated approval and business workflows that streamline processes, including:\n• End-to-end automation connecting Power Apps, SharePoint, and Microsoft 365 at DXC Technology\n• Enhanced workflows and process automation for migrated SharePoint systems\n• Workflow automation for freelance clients on Upwork\nShe also holds a LinkedIn certification in SharePoint Workflow Automation: Nintex (Dec 2024).",
+      "Power Automate is one of her top skills. She builds automated approval and business workflows that streamline processes, including:\n• End-to-end automation connecting Power Apps, SharePoint, and Microsoft 365 at DXC Technology\n• Enhanced workflows and process automation for migrated SharePoint systems\n• Workflow automation for freelance clients on Upwork\nShe also completed the LinkedIn Learning course SharePoint Workflow Automation: Nintex (Dec 2024).",
   },
   {
     id: "power-platform",
@@ -176,6 +178,36 @@ export const KNOWLEDGE: KnowledgeChunk[] = [
       "On the governance side, her profile highlights:\n• Managing SharePoint permissions, document management, and records management\n• Ensuring migration projects complied with organizational and regulatory standards at DXC Technology\n• Assessing existing data structures and workflows before migration to keep data integrity intact",
   },
   {
+    id: "current-role",
+    topic: "Current role",
+    keywords: [
+      "current",
+      "currently",
+      "now",
+      "present",
+      "today",
+      "self-employed",
+      "self employed",
+      "contractor",
+      "2024",
+      "2025",
+      "2026",
+      "after dxc",
+      "current role",
+      "current job",
+      "doing now",
+    ],
+    answer:
+      "Since September 2024 she has worked independently as a Microsoft 365 Developer and Power Platform, Copilot & AI Consultant (freelance, remote):\n• Delivers SharePoint Online and Power Platform solutions with Power Apps, Power Automate, and Dataverse\n• Builds Copilot Studio agents and AI-assisted workflows\n• Supports solutions through testing, deployment, and documentation\nShe is also pursuing a Master's in Data Analytics, which she started in September 2026.",
+  },
+  {
+    id: "claude-certs",
+    topic: "Claude certifications",
+    keywords: ["claude", "claude certified", "claude certifications", "claude certification", "anthropic", "ccar", "ccar-p", "ccar-f"],
+    answer:
+      "She has completed all four Claude certifications from Anthropic: Architect – Professional, Architect – Foundations, and Developer – Foundations (Dec 2026), and Associate – Foundations (Nov 2026). Each one links to its public badge in the Certifications tab.",
+  },
+  {
     id: "dxc-cloud-engineer",
     topic: "DXC — Analyst 1 Cloud Engineer",
     keywords: ["cloud engineer", "analyst 1", "portal", "portals", "leadership", "team lead", "mentor", "mentorship", "led a team"],
@@ -192,9 +224,9 @@ export const KNOWLEDGE: KnowledgeChunk[] = [
   {
     id: "dxc-overview",
     topic: "DXC Technology",
-    keywords: ["dxc", "zurich", "dxc technology"],
+    keywords: ["dxc", "dxc technology"],
     answer:
-      "At DXC Technology (full-time, 4 yrs 4 mos, based in Bengaluru, India — client work including Zurich North America), Pavithra held two roles:\n• Analyst 1 Cloud Engineer (Jul 2023 – Aug 2024) — SharePoint portals, Power Apps projects, and team leadership\n• Associate Professional Software Engineer (May 2020 – Jul 2023) — SharePoint migration projects and post-migration optimization\nAsk about either role and I can share the details.",
+      "At DXC Technology (full-time, 4 yrs 4 mos, based in Bengaluru, India), Pavithra held two roles:\n• Analyst 1 Cloud Engineer (Jul 2023 – Aug 2024) — SharePoint portals, Power Apps projects, and team leadership\n• Associate Professional Software Engineer (May 2020 – Jul 2023) — SharePoint migration projects and post-migration optimization\nAsk about either role and I can share the details.",
   },
   {
     id: "upwork",
@@ -208,7 +240,7 @@ export const KNOWLEDGE: KnowledgeChunk[] = [
     topic: "Solutions & projects",
     keywords: ["projects", "solutions", "portfolio", "examples", "built", "build"],
     answer:
-      "Examples of the kinds of solutions she builds — also showcased in the Toolkit section of this page:\n• SharePoint Online portals with SPFx web parts, dashboards, and REST API integrations\n• Power Automate approval and business workflows connecting Power Apps, SharePoint, and Microsoft 365\n• Dataverse data models powering Canvas and Model-Driven Apps\nHer client work itself is covered in the Experience section of this page.",
+      "The Projects section of this page plays animated samples of the kinds of solutions she builds, with made-up data:\n• An employee intranet and a move to SharePoint Online\n• A leave request app in Power Apps and a purchase approval flow in Power Automate\n• Case management on Dataverse, a Power BI dashboard, and a Copilot Studio HR agent\nBelow them, a flow builder runs any mix of trigger, step and result.\nHer client work itself is covered in the Experience section of this page.",
   },
   {
     id: "ai-skills",
@@ -230,7 +262,7 @@ export const KNOWLEDGE: KnowledgeChunk[] = [
       "ai integrations",
     ],
     answer:
-      "She is actively expanding into AI-enabled solutions within Microsoft 365 and Power Platform environments. Her AI & Agentic skills include:\n• Microsoft 365 Copilot, Microsoft Copilot, and Microsoft Copilot Studio\n• GitHub Copilot and Anthropic Claude\n• Agentic AI Development and AI Agents\n• Generative AI, Prompt Engineering, and Large Language Models (LLM)\nHer profile describes working with Microsoft Copilot, GitHub Copilot, Claude, and modern AI integrations.",
+      "She is actively expanding into AI-enabled solutions within Microsoft 365 and Power Platform environments. Her AI & Agentic skills include:\n• Microsoft 365 Copilot, Microsoft Copilot, and Microsoft Copilot Studio\n• GitHub Copilot and Anthropic Claude\n• Agentic AI Development and AI Agents\n• Generative AI, Prompt Engineering, and Large Language Models (LLM)\nHer profile describes working with Microsoft Copilot, GitHub Copilot, Claude, and modern AI integrations. She builds Copilot Studio agents in her current freelance work, holds the Microsoft Azure AI Apps and Agents Developer Associate credential, and has completed all four Claude certifications.",
   },
   {
     id: "skills",
@@ -312,7 +344,7 @@ export const KNOWLEDGE: KnowledgeChunk[] = [
     topic: "Why hire her",
     keywords: ["why hire", "why should", "strengths", "stand out", "good fit"],
     answer:
-      "A few highlights from her profile:\n• End-to-end SharePoint and Power Platform delivery: portals, Canvas and Model-Driven apps, automation, and large-scale migrations\n• A modern stack: SPFx with React and TypeScript, Power Apps, Power Automate, Dataverse, Power BI, Microsoft Graph and REST APIs\n• Leadership experience: she led a team of developers on Power Apps projects at DXC Technology\n• Current credentials: Microsoft Certified Power Platform Developer Associate (PL-400), plus PL-900 and AZ-900\n• Currently pursuing a Master's in Data Analytics",
+      "A few highlights from her profile:\n• End-to-end SharePoint and Power Platform delivery: portals, Canvas and Model-Driven apps, automation, and large-scale migrations\n• A modern stack: SPFx with React and TypeScript, Power Apps, Power Automate, Dataverse, Power BI, Microsoft Graph and REST APIs\n• Leadership experience: she led a team of developers on Power Apps projects at DXC Technology\n• Current credentials: Microsoft Power Platform Developer Associate (PL-400), Azure AI Apps and Agents Developer Associate, and four Claude certifications\n• Currently pursuing a Master's in Data Analytics",
   },
   {
     id: "contact",
@@ -326,14 +358,14 @@ export const KNOWLEDGE: KnowledgeChunk[] = [
     topic: "Years of experience",
     keywords: ["how many years", "years of experience", "how long", "experienced"],
     answer:
-      "Her profile lists roles spanning May 2018 to August 2024: freelance SharePoint and Power Platform work on Upwork (May 2018 – Dec 2020) and full-time roles at DXC Technology (May 2020 – Aug 2024), where she progressed from Associate Professional Software Engineer to Analyst 1 Cloud Engineer.",
+      "She has 8+ years of experience, starting in May 2018: freelance SharePoint and Power Platform work on Upwork (May 2018 – Dec 2020), full-time roles at DXC Technology (May 2020 – Aug 2024), where she progressed from Associate Professional Software Engineer to Analyst 1 Cloud Engineer, and independent consulting since September 2024.",
   },
   {
     id: "experience-overview",
     topic: "Experience overview",
     keywords: ["experience", "work history", "career", "jobs", "worked", "employment", "companies", "employers"],
     answer:
-      "Her listed experience:\n• DXC Technology (full-time, May 2020 – Aug 2024) — Associate Professional Software Engineer, then Analyst 1 Cloud Engineer\n• Upwork (freelance, May 2018 – Dec 2020) — SharePoint Developer\nAsk me about either employer and I can share the details.",
+      "Her listed experience:\n• Self-employed (freelance, Sep 2024 – Present) — Microsoft 365 Developer and Power Platform, Copilot & AI Consultant\n• DXC Technology (full-time, May 2020 – Aug 2024) — Associate Professional Software Engineer, then Analyst 1 Cloud Engineer\n• Upwork (freelance, May 2018 – Dec 2020) — SharePoint Developer\nAsk me about any of them and I can share the details.",
   },
   {
     id: "summary",
@@ -351,7 +383,7 @@ export const KNOWLEDGE: KnowledgeChunk[] = [
       "herself",
     ],
     answer:
-      "Pavithra Chandrasekhar is a SharePoint & Microsoft Power Platform Developer based in Newark, Delaware. She builds enterprise collaboration solutions, custom applications, and workflow automation with SharePoint Online, SPFx, Power Apps, Power Automate, Dataverse, and Microsoft 365.\nHer technical work includes SPFx development with React and TypeScript, SharePoint migration, and Power BI dashboards. She spent 2020–2024 at DXC Technology, is currently pursuing a Master's in Data Analytics at Indiana Wesleyan University, and is open to new opportunities in the United States (remote).",
+      "Pavithra Chandrasekhar is a SharePoint & Microsoft Power Platform Developer based in Newark, Delaware. She builds enterprise collaboration solutions, custom applications, and workflow automation with SharePoint Online, SPFx, Power Apps, Power Automate, Dataverse, and Microsoft 365.\nHer technical work includes SPFx development with React and TypeScript, SharePoint migration, and Power BI dashboards. She spent 2020–2024 at DXC Technology, has consulted independently since September 2024, is currently pursuing a Master's in Data Analytics at Indiana Wesleyan University, and is open to new opportunities in the United States (remote).",
   },
 ];
 
