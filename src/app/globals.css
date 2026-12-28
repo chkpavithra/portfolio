@@ -1211,7 +1211,7 @@ a:hover {
   padding: 10px 2px;
 }
 
-.legal-text {
+.legal-text > section {
   max-width: 68ch;
 }
 
