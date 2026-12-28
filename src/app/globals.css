@@ -1200,6 +1200,26 @@ a:hover {
   color: var(--ink-soft);
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+}
+
+.footer-links a {
+  padding: 10px 2px;
+}
+
+.legal-text {
+  max-width: 68ch;
+}
+
+.legal-text h2 {
+  margin: 30px 0 8px;
+  font-size: 21px;
+}
+
 .footer-small {
   margin-top: 6px;
   font-size: 13px;

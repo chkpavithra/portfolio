@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Dashboard from "@/components/Dashboard";
@@ -9,6 +10,10 @@ import { CopilotField } from "@/components/CopilotRibbon";
 import ChatBot from "@/components/ChatBot";
 import JsonLd from "@/components/JsonLd";
 import { homeJsonLd } from "@/data/seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/", types: { "text/markdown": "/md/index.md" } },
+};
 
 export default function Home() {
   return (

@@ -11,7 +11,7 @@ const { title, description } = aboutSeo;
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/about/" },
+  alternates: { canonical: "/about/", types: { "text/markdown": "/md/about.md" } },
   openGraph: {
     type: "profile",
     url: "/about/",

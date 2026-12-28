@@ -9,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${profile.siteUrl}/`, lastModified, images: [`${profile.siteUrl}/profile.jpg`] },
     { url: `${profile.siteUrl}/about/`, lastModified, images: [`${profile.siteUrl}/profile.jpg`] },
+    { url: `${profile.siteUrl}/contact/`, lastModified },
+    { url: `${profile.siteUrl}/legal/`, lastModified },
     ...rolePages.map((r) => ({ url: `${profile.siteUrl}/${r.slug}/`, lastModified })),
   ];
 }

@@ -1,0 +1,23 @@
+{
+  "name": "com.devrapper.pavithra/portfolio",
+  "title": "Pavithra Chandrasekhar's portfolio",
+  "version": "1.0.0",
+  "description": "Read-only profile of a SharePoint and Power Platform developer: work, skills and certifications.",
+  "websiteUrl": "https://pavithra.devrapper.com/",
+  "protocolVersion": "2026-07-28",
+  "serverInfo": {
+    "name": "com.devrapper.pavithra/portfolio",
+    "title": "Pavithra Chandrasekhar's portfolio",
+    "version": "1.0.0"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pavithra.devrapper.com/mcp",
+      "supportedProtocolVersions": ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"]
+    }
+  ],
+  "transport": { "type": "streamable-http", "endpoint": "https://pavithra.devrapper.com/mcp" },
+  "capabilities": { "tools": {} },
+  "authentication": { "required": false, "schemes": [] }
+}

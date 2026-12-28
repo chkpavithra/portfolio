@@ -39,6 +39,11 @@ export function Footer() {
         </a>{" "}
         · SharePoint &amp; Power Platform Developer · {profile.location}
       </p>
+      <nav className="footer-links" aria-label="More pages">
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/legal/">Privacy and terms</a>
+      </nav>
       <p className="footer-small">
         <a href={profile.linkedInUrl} target="_blank" rel="noreferrer">
           LinkedIn
